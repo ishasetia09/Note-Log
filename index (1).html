@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+    <style>
+
+body
+{
+            background-image: url(/depositphotos_407914094-stock-photo-bright-colored-sticky-notes-blue.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 100% 100%;
+}
+.login{
+        width: 382px;
+        overflow: hidden;
+        margin: auto;
+        margin: 20 0 0 450px;
+        padding: 80px;
+        background: #23463f;
+        border-radius: 15px ;
+
+}
+h2{
+    text-align: center;
+    color:black;
+    padding: 20px;
+    font-size: 50px;
+}
+label{
+    color: #08ffd1;
+    font-size: 17px;
+}
+#uname{
+    width: 300px;
+    height: 30px;
+    border: none;
+    border-radius: 3px;
+    padding-left: 8px;
+}
+#Pass{
+    width: 300px;
+    height: 30px;
+    border: none;
+    border-radius: 3px;
+    padding-left: 8px;
+
+}
+.log{
+    width: 300px;
+    height: 30px;
+    border: none;
+    border-radius: 17px;
+    padding-left: 7px;
+    color: blue;
+    cursor: pointer;
+
+
+}
+span{
+    color: white;
+    font-size: 17px;
+}
+a{
+    float: right;
+    background-color: grey;
+}
+.forgot{
+    cursor: pointer;
+    
+}
+
+
+    </style>
+    <script>
+         function valid()
+        {
+           var uname= document.getElementById("uname");
+           var Pass= document.getElementById("Pass");
+           if(uname.value=="")
+           {
+            alert("Please Enter User Name");
+            document.getElementById("uname").style.border='2px red solid';
+            document.getElementById("uname_err").style.visibility='visible'
+            return false;
+           }
+           if(Pass.value=="")
+           {
+            alert("Please Enter password");
+            document.getElementById("Pass").style.border='2px red solid';
+            document.getElementById("Pass_err").style.visibility='visible'
+            return false;
+           }
+           else{
+            alert("Sucesfully Submit");
+            window.location = "/notelog.html"
+            
+           }
+        }
+
+        
+    </script>
+
+</head>
+<body>
+    <br>
+    <br><br>
+    <h2>Note Log</h2>
+    <div class="login">
+    <form id="login" method="get" action="login.php">
+        <label><b>User Name
+        </b><br>
+        </label>
+        <input type="text" name="uname" id="uname" placeholder="Username"><br>
+        <span id="uname_err" style="color: red; visibility: hidden;">Please Enter User Name</span>
+        <br>
+        <label><b>Password
+        </b>
+        </label>
+        <input type="Password" name="Pass" id="Pass" placeholder="Password"><br>
+        <span id="Pass_err" style="color: red; visibility: hidden;">Please Enter Password</span>
+        <br>
+        <input type="button" class="log" onclick= "return valid();" value="Login" />
+
+        
+        <br><br>
+        <input type="checkbox" id="check">
+        <span>Remember me</span>
+        <br><br>
+        <input class="forgot" type="button" onclick="location.href='forgot.html';" value="Forgot" />
+
+        <input class="forgot" type="button" onclick="location.href='signup.html';" value="sign up" />
+    </form>
+</div>
+</body>
+</html>
